@@ -1,0 +1,53 @@
+body {
+    background: #f6f7fb;
+    color: #1d2433;
+}
+
+.navbar-brand {
+    letter-spacing: -0.03em;
+}
+
+.hero-card,
+.auth-card,
+.task-card {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(26, 35, 58, 0.08);
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #ffffff, #eef3ff);
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    border-radius: 12px;
+}
+
+.btn {
+    border-radius: 11px;
+}
+
+.task-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(26, 35, 58, 0.12);
+}
+
+.badge {
+    font-weight: 600;
+}
+
+.task-title {
+    word-break: break-word;
+}
+
+.empty-state {
+    border: 2px dashed #d8deea;
+    border-radius: 18px;
+    background: #fff;
+}
