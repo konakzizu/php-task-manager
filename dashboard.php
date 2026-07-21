@@ -546,38 +546,73 @@ require __DIR__ . '/includes/header.php';
                                 <?php endif; ?>
                             </div>
 
-                            <div class="task-actions">
-                                <a
-                                    href="task-edit.php?id=<?= (int) $task['id'] ?>"
-                                    class="btn btn-outline-dark btn-sm"
-                                >
-                                    <i class="bi bi-pencil me-1"></i>
-                                    Edit
-                                </a>
+        
+		
+		<div class="task-actions">
 
-                                <form method="post" action="task-delete.php">
-                                    <input
-                                        type="hidden"
-                                        name="csrf_token"
-                                        value="<?= e(csrf_token()) ?>"
-                                    >
+    <form method="post" action="task-toggle-status.php">
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= e(csrf_token()) ?>"
+        >
 
-                                    <input
-                                        type="hidden"
-                                        name="id"
-                                        value="<?= (int) $task['id'] ?>"
-                                    >
+        <input
+            type="hidden"
+            name="id"
+            value="<?= (int) $task['id'] ?>"
+        >
 
-                                    <button
-                                        type="submit"
-                                        class="btn btn-outline-danger btn-sm"
-                                        data-confirm="Delete this task?"
-                                    >
-                                        <i class="bi bi-trash me-1"></i>
-                                        Delete
-                                    </button>
-                                </form>
-                            </div>
+        <button
+            type="submit"
+            class="btn btn-sm <?= $task['status'] === 'done'
+                ? 'btn-outline-secondary'
+                : 'btn-success' ?>"
+        >
+            <i class="bi <?= $task['status'] === 'done'
+                ? 'bi-arrow-counterclockwise'
+                : 'bi-check-lg' ?> me-1"></i>
+
+            <?= $task['status'] === 'done'
+                ? 'Reopen'
+                : 'Complete' ?>
+        </button>
+    </form>
+
+    <a
+        href="task-edit.php?id=<?= (int) $task['id'] ?>"
+        class="btn btn-outline-dark btn-sm"
+    >
+        <i class="bi bi-pencil me-1"></i>
+        Edit
+    </a>
+
+    <form method="post" action="task-delete.php">
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= e(csrf_token()) ?>"
+        >
+
+        <input
+            type="hidden"
+            name="id"
+            value="<?= (int) $task['id'] ?>"
+        >
+
+        <button
+            type="submit"
+            class="btn btn-outline-danger btn-sm"
+            data-confirm="Delete this task?"
+        >
+            <i class="bi bi-trash me-1"></i>
+            Delete
+        </button>
+    </form>
+
+</div>
+		
+		
                         </div>
                     </article>
                 </div>
