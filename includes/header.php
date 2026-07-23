@@ -23,11 +23,29 @@ $pageTitle = $pageTitle ?? 'PHP Task Manager';
             TaskFlow
         </a>
 
-        <div class="ms-auto d-flex gap-2">
-            <?php if (current_user_id()): ?>
-                <a class="btn btn-outline-secondary btn-sm" href="dashboard.php">Dashboard</a>
-                <a class="btn btn-dark btn-sm" href="logout.php">Logout</a>
-            <?php else: ?>
+<div class="ms-auto d-flex gap-2">
+    <?php if (current_user_id()): ?>
+        <a
+            class="btn btn-outline-secondary btn-sm"
+            href="dashboard.php"
+        >
+            <i class="bi bi-grid me-1"></i>
+            Dashboard
+        </a>
+
+        <a
+            class="btn btn-outline-primary btn-sm"
+            href="kanban.php"
+        >
+            <i class="bi bi-kanban me-1"></i>
+            Kanban
+        </a>
+
+        <a class="btn btn-dark btn-sm" href="logout.php">
+            <i class="bi bi-box-arrow-right me-1"></i>
+            Logout
+        </a>
+    <?php else: ?>
                 <a class="btn btn-outline-dark btn-sm" href="login.php">Login</a>
                 <a class="btn btn-primary btn-sm" href="register.php">Create account</a>
             <?php endif; ?>

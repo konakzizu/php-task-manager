@@ -61,4 +61,15 @@ flash(
         : 'Task reopened.'
 );
 
-redirect('dashboard.php');
+$returnTo = (string) ($_POST['return_to'] ?? 'dashboard.php');
+
+$allowedReturnPages = [
+    'dashboard.php',
+    'kanban.php',
+];
+
+if (!in_array($returnTo, $allowedReturnPages, true)) {
+    $returnTo = 'dashboard.php';
+}
+
+redirect($returnTo);
