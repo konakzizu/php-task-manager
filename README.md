@@ -1,88 +1,39 @@
-# PHP Task Manager
+# TaskFlow – PHP Task Manager
 
-A clean and responsive task management application built with PHP, MySQL, Bootstrap 5 and JavaScript.
+TaskFlow is a clean and responsive task management application built with PHP, MySQL, Bootstrap 5, and JavaScript.
+
+The project demonstrates secure authentication, task ownership, CRUD operations, workflow management, CSRF protection, and a responsive Kanban interface.
 
 ## Features
 
 - Secure user registration and login
 - Password hashing with PHP `password_hash`
-- Create, edit and delete tasks
-- Task status: To do, In progress and Done
-- Priority levels: Low, Medium and High
-- Due dates
-- Search and status filtering
-- Responsive Bootstrap 5 interface
-- PDO prepared statements
-- CSRF protection
 - User-specific task access
+- Create, edit, and delete tasks
+- Task statuses:
+  - To do
+  - In progress
+  - Done
+- Priority levels:
+  - Low
+  - Medium
+  - High
+- Due-date tracking
+- Overdue and due-today indicators
+- Search and status filtering
+- Dashboard statistics
+- Task completion progress
+- One-click task completion and reopening
+- Responsive Kanban board
+- Direct status management from Kanban cards
+- Flash messages
+- CSRF protection
+- PDO prepared statements
+- Responsive Bootstrap 5 interface
 
-## Technologies
+## Screenshots
 
-- PHP 8+
-- MySQL / MariaDB
-- Bootstrap 5
-- JavaScript
-- HTML5
-- CSS3
-
-## Installation with XAMPP
-
-1. Copy the project to:
-
-```text
-C:\xampp\htdocs\php-task-manager
-```
-
-2. Start **Apache** and **MySQL** in XAMPP.
-
-3. Open phpMyAdmin:
-
-```text
-http://localhost/phpmyadmin
-```
-
-4. Import:
+Add screenshots to a folder named:
 
 ```text
-database/task_manager.sql
-```
-
-5. Check the database settings in:
-
-```text
-config/database.php
-```
-
-Default XAMPP configuration:
-
-```php
-'host' => '127.0.0.1',
-'database' => 'php_task_manager',
-'username' => 'root',
-'password' => '',
-```
-
-6. Open:
-
-```text
-http://localhost/php-task-manager
-```
-
-## GitHub
-
-After testing the app:
-
-```bash
-git add .
-git commit -m "Add complete PHP task manager"
-git push
-```
-
-## Security notes
-
-Do not publish real database passwords. The `.gitignore` file excludes `config/database.php`.
-Use `config/database.example.php` as the public template.
-
-## Author
-
-Naser Osmani
+docs/screenshots
